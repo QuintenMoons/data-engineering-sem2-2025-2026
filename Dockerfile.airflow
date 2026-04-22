@@ -4,3 +4,7 @@ USER airflow
 
 COPY requirements.txt /tmp/requirements.txt
 RUN pip install --no-cache-dir -r /tmp/requirements.txt
+
+USER root
+RUN mkdir -p /data/raw && chown -R airflow: /data/raw
+USER airflow

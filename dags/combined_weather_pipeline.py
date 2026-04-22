@@ -124,18 +124,23 @@ def task_fetch_kaggle(**context):
     print("Dataset 3: Kaggle Belgium weather straling ophalen...")
 
     RAW_PATH = "/data/raw"
+    # RAW_PATH = os.path.join(os.getcwd(), "data", "raw")
     DATASET = "chrlkadm/belgium-weather-data-from-two-stations-since-2020"
     CSV_NAME = "aws_1day.csv"
 
+    print("Controleren of map bestaat")
     os.makedirs(RAW_PATH, exist_ok=True)
     csv_path = os.path.join(RAW_PATH, CSV_NAME)
-
+    print("Controleren if dataset al gedownload is...")
     if not os.path.exists(csv_path):
         if os.getenv("KAGGLE_USERNAME") and os.getenv("KAGGLE_KEY"):
+            print("Kaggle credentials gevonden, dataset downloaden...")
             from kaggle.api.kaggle_api_extended import KaggleApi
 
             api = KaggleApi()
-            api.authenticate()
+            print("Authenticeren bij Kaggle...")
+            api.authenticate()  
+            print("Starten met downloaden van Kaggle dataset...")
             api.dataset_download_files(DATASET, path=RAW_PATH, unzip=True)
             print("   Kaggle download voltooid.")
         else:
